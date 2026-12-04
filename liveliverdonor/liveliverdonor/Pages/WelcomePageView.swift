@@ -25,8 +25,8 @@ struct WelcomePageView: View {
                         spacing: AppConfiguration.mediumSpace,
                     ) {
                         Text(NSLocalizedString("welcome", comment: "")).font(.headline)
-                        if accounts.first?.firstName != nil {
-                            Text(accounts.first!.firstName!).font(.title)
+                        if let name = getName()  {
+                            Text(name).font(.title)
                         }
                     }.foregroundStyle(Color.backgroundTertiary).padding(AppConfiguration.largeSpace).frame(maxWidth: .infinity, maxHeight: AppConfiguration.headHeight, alignment: .leading)
                 }
@@ -57,5 +57,20 @@ struct WelcomePageView: View {
                 }.padding(AppConfiguration.largeSpace);
             }
         }.foregroundColor(Color.onBackground)
+    }
+    
+    func getName() -> String? {
+        let firstName = accounts.first?.firstName
+        let lastName = accounts.first?.lastName
+        if firstName != nil && lastName != nil {
+            return firstName! + " " + lastName!
+        }
+        else if firstName != nil {
+            return firstName
+        }
+        else if lastName != nil {
+            return lastName
+        }
+        return nil
     }
 }
