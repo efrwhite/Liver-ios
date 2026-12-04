@@ -12,13 +12,6 @@ struct WelcomePageView: View {
 //    var viewContext: NSManagedObjectContext
     @FetchRequest(entity: Account.entity(), sortDescriptors: []) private var accounts: FetchedResults<Account>
     
-    @State private var name: String?
-    
-    public init() {
-        name = accounts.first?.firstName ?? accounts.first?.lastName
-    }
-    
-    
     var body: some View {
         ZStack {
             Color(Color.backgroundPrimary)
@@ -32,8 +25,8 @@ struct WelcomePageView: View {
                         spacing: AppConfiguration.mediumSpace,
                     ) {
                         Text(NSLocalizedString("welcome", comment: "")).font(.headline)
-                        if name != nil {
-                            Text(name!).font(.title)
+                        if accounts.first?.firstName != nil {
+                            Text(accounts.first!.firstName!).font(.title)
                         }
                     }.foregroundStyle(Color.backgroundTertiary).padding(AppConfiguration.largeSpace).frame(maxWidth: .infinity, maxHeight: AppConfiguration.headHeight, alignment: .leading)
                 }
