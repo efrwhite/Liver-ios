@@ -95,6 +95,22 @@ struct MapScreen: View {
             }
             .font(.system(size: 17, weight: .semibold))
             .padding(.horizontal, 30)
+            .padding(.bottom, 12)
+
+            // Secure donor form entry point
+            NavigationLink(destination: DonorFormView()) {
+
+                // Button font, color, dimensions, and rounded corners
+                Text("Fill out secure form")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(orange)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 30)
             .padding(.bottom, 25)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -103,6 +119,8 @@ struct MapScreen: View {
 }
 
 #Preview {
-    MapScreen()
+    NavigationView {
+        MapScreen()
+    }
 }
 
