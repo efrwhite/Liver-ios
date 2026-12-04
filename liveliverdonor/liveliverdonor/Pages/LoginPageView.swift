@@ -5,13 +5,15 @@
 //  Created by Kel on 9/20/26.
 //
 
+import CoreData
 import SwiftUI
 
-struct LoginPageView: View {
+struct LoginPageView: View {    
     @State private var email: String = ""
     @State private var emailIsValid: Bool = true
     @State private var password: String = ""
     @State private var hidePassword: Bool = true
+    @FetchRequest(entity: Account.entity(), sortDescriptors: []) private var accounts: FetchedResults<Account>
     
     var body: some View {
         ZStack {
@@ -21,7 +23,7 @@ struct LoginPageView: View {
             {
                 VStack{
                     Text(NSLocalizedString("welcomeBack", comment: "")).font(.headline)
-                    Text(NSLocalizedString("signInTo", comment: ""))
+                    Text(NSLocalizedString("signInTo", comment: "")).fixedSize(horizontal: false, vertical: true)
                     Spacer()
                         .frame(height: AppConfiguration.mediumSpace)
                     Text(NSLocalizedString("login", comment: "")).font(.title).fontWeight(.bold)
@@ -55,7 +57,10 @@ struct LoginPageView: View {
                     }
                     NavigationLink(destination: WelcomePageView()) {
                         Text(NSLocalizedString("login", comment: ""))
-                    }.buttonStyle(ButtonStyleFilled())
+                    }
+//                    Only move to next page if login succeeds
+                    .disabled(!login())
+                    .buttonStyle(ButtonStyleFilled())
                 }
                 VStack(spacing: AppConfiguration.mediumSpace) {
                     HStack{
@@ -81,8 +86,13 @@ struct LoginPageView: View {
             .padding(AppConfiguration.largeSpace);
         }.foregroundColor(Color.onBackground)
     }
-}
-
-#Preview {
-    LoginPageView()
+    
+//    TODO: hash password, explanations when login fails
+    func login() -> Bool {
+        if accounts.isEmpty || !(accounts.first!.email == email) || !(accounts.first!.password == password) {
+            return false
+        }
+        
+        return true
+    }
 }
