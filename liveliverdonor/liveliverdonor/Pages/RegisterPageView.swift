@@ -5,9 +5,12 @@
 //  Created by Kel on 9/20/26.
 //
 
+import CoreData
 import SwiftUI
 
 struct RegisterPageView: View {
+    var viewContext: NSManagedObjectContext
+    
     @State private var firstName: String = ""
     @State private var lastName: String = ""
     @State private var email: String = ""
@@ -16,6 +19,7 @@ struct RegisterPageView: View {
     @State private var passwordIsValid: Bool = true
     @State private var passwordIsSame: Bool = true
     @State private var passwordConfirm: String = ""
+    @FetchRequest(entity: Account.entity(), sortDescriptors: []) private var accounts: FetchedResults<Account>
     
     var body: some View {
         ZStack {
@@ -111,21 +115,37 @@ struct RegisterPageView: View {
                 }
                 VStack(spacing: AppConfiguration.mediumSpace){
                     NavigationLink(destination: WelcomePageView()) {
-                        Button(action: {
-                            // TODO: save account info
-                            
-                        }) {
                             Text(NSLocalizedString("createAccount", comment: ""))
-                        }
-                    }.buttonStyle(ButtonStyleFilled())
+                    }
+                    .disabled(!register())
+                    .buttonStyle(ButtonStyleFilled())
                     Text(LocalizedStringKey(NSLocalizedString("termsAndPolicy", comment: ""))).fixedSize(horizontal: false, vertical: true)
                 }
             }.padding(AppConfiguration.largeSpace);
         }.foregroundColor(Color.onBackground)
     }
-}
+    
+    //    TODO: hash password, add explanations when registration fails
+    func register() -> Bool {
+        // Check if inputs are valid for account creation
+        if !password.isValidPassword || !email.isValidEmail || password != passwordConfirm {
+            return false
+        }
+        
+        let account = Account(context: viewContext)
+        account.firstName = firstName
+        account.lastName = lastName
+        account.email = email
+        account.password = password
 
-#Preview {
-    RegisterPageView()
-        .environment(\.colorScheme, .light)
+        return saveContext()
+    }
+    private func saveContext() -> Bool {
+        do {
+            try viewContext.save()
+            return true
+        } catch {
+            return false
+        }
+    }
 }

@@ -9,8 +9,6 @@
 import SwiftUI
 
 struct WaysToDonatePageView: View {
-    // TODO get from saved name value, or don't show on fail
-    @State private var name: String = "john"
     @State var expand1 = false
     @State var expand2 = false
     
@@ -45,7 +43,7 @@ struct WaysToDonatePageView: View {
                         }.foregroundStyle(Color.black)
                         Button(action:{ expand2 = !expand2 }){
                             VStack(spacing: AppConfiguration.smallSpace) {
-                                Image(systemName: "waveform.path.ecg").resizable().foregroundStyle(Color.accentPrimary).frame(width: AppConfiguration.largeIcon, height: AppConfiguration.largeIcon)
+                                Image(systemName: "waveform.path.ecg").resizable().foregroundStyle(Color.accentColor).frame(width: AppConfiguration.largeIcon, height: AppConfiguration.largeIcon)
                                 Text(NSLocalizedString("nonDirected", comment: "")).fontWeight(.bold)
                                 if (expand2) {
                                     Text(NSLocalizedString("nonDirectedExplanation", comment: "")).fixedSize(horizontal: false, vertical: true)
@@ -58,7 +56,7 @@ struct WaysToDonatePageView: View {
                         HStack {
                             NavigationLink(destination: WelcomePageView()) {
                                 HStack {
-                                    Image(systemName: "house").resizable().foregroundStyle(Color.accentPrimary).frame(width: AppConfiguration.mediumIcon, height: AppConfiguration.mediumIcon)
+                                    Image(systemName: "house").resizable().foregroundStyle(Color.accentColor).frame(width: AppConfiguration.mediumIcon, height: AppConfiguration.mediumIcon)
                                     Text(NSLocalizedString("home", comment: ""))
                                 }
                             }.buttonStyle(ButtonStyleOutlined())
