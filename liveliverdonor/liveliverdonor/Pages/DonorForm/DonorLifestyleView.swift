@@ -84,10 +84,11 @@ struct DonorLifestyleView: View {
             }
             .scrollDismissesKeyboard(.interactively)
 
-            // Continue button placement
-            DonorFormContinueButton {
-                // Additional form navigation will be added later.
-            }
+            // Continue button placement and navigation to heart, lungs and blood
+            DonorFormContinueLink(
+                destination: DonorHeartLungsView()
+                    .environmentObject(formData)
+            )
             .padding(.top, 12)
             .padding(.bottom, 30)
         }
