@@ -11,21 +11,23 @@ import SwiftUI
 
 struct PhasesPageView: View {
     
-    
     var body: some View {
         ZStack {
             Color(Color.backgroundPrimary)
                 .edgesIgnoringSafeArea(.all)
-            VStack() {
+            VStack(spacing: 0) {
                 ZStack {
                     Color(Color.backgroundSecondary)
-                        .edgesIgnoringSafeArea(.all).frame(maxHeight: AppConfiguration.headHeight)
+                        .edgesIgnoringSafeArea(.all)
+                        .frame(maxHeight: AppConfiguration.headHeight)
                     VStack(
                         alignment: .leading,
-                        spacing: AppConfiguration.mediumSpace,
+                        spacing: 0,
                     ) {
                         Text(NSLocalizedString("everyDonorGoes", comment: "")).fixedSize(horizontal: false, vertical: true)
-                    }.foregroundStyle(Color.backgroundTertiary).padding(AppConfiguration.largeSpace).frame(maxWidth: .infinity, maxHeight: AppConfiguration.headHeight, alignment: .leading)
+                    }.foregroundStyle(Color.backgroundTertiary)
+                        .padding([.leading, .trailing], AppConfiguration.mediumSpace)
+                        .frame(maxWidth: .infinity, maxHeight: AppConfiguration.headHeight, alignment: .leading)
                 }
                 ScrollView {
                     VStack(spacing: AppConfiguration.mediumSpace) {
@@ -42,13 +44,13 @@ struct PhasesPageView: View {
                                     outlineColor: Color.accentSecondary))
                             }
                             HStack {
-                                Text("2").modifier(PanelStyleFilledCircle(backgroundColor: Color.accentColor))
+                                Text("2").modifier(PanelStyleFilledCircle(backgroundColor: Color.accent))
                                 VStack {
                                     Text(NSLocalizedString("phase2", comment: "")).fontWeight(.bold).multilineTextAlignment(.center)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Text(NSLocalizedString("phase2Explanation", comment: "")).multilineTextAlignment(.center)
                                         .fixedSize(horizontal: false, vertical: true)
-                                }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accentColor))
+                                }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accent))
                             }
                             HStack {
                                 Text("3").modifier(PanelStyleFilledCircle())
@@ -60,13 +62,13 @@ struct PhasesPageView: View {
                                 }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accentSecondary))
                             }
                             HStack {
-                                Text("4").modifier(PanelStyleFilledCircle(backgroundColor: Color.accentColor))
+                                Text("4").modifier(PanelStyleFilledCircle(backgroundColor: Color.accent))
                                 VStack {
                                     Text(NSLocalizedString("phase4", comment: "")).fontWeight(.bold).multilineTextAlignment(.center)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Text(NSLocalizedString("phase4Explanation", comment: "")).multilineTextAlignment(.center)
                                         .fixedSize(horizontal: false, vertical: true)
-                                }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accentColor))
+                                }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accent))
                             }
                             HStack {
                                 Text("5").modifier(PanelStyleFilledCircle())
@@ -78,10 +80,10 @@ struct PhasesPageView: View {
                                 }.modifier(PanelStyleOutlined(padding: AppConfiguration.smallSpace,outlineColor: Color.accentSecondary))
                             }
                         }
-                        NavigationLink(destination: PrivacyScreen2()) {
+                        NavigationLink(destination: ExpectationsScreen()) {
                             Text(NSLocalizedString("nextSurgery", comment: ""))
                         }.buttonStyle(ButtonStyleFilled())
-                    }.padding(AppConfiguration.largeSpace);
+                    }.padding(AppConfiguration.largeSpace)
                 }
             }
         }.foregroundColor(Color.onBackground)
@@ -90,5 +92,4 @@ struct PhasesPageView: View {
 
 #Preview {
     PhasesPageView()
-        .environment(\.colorScheme, .light)
 }

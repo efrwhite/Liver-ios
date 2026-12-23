@@ -1,6 +1,49 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
+    "1" : {
+
+    },
+    "2" : {
+
+    },
+    "3" : {
+
+    },
+    "4" : {
+
+    },
+    "5" : {
+
+    },
+    "address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
+          }
+        }
+      }
+    },
+    "age" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age"
+          }
+        }
+      }
+    },
+    "Call team" : {
+
+    },
     "checkEligibility" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23,6 +66,9 @@
         }
       }
     },
+    "Continue to contact the team" : {
+
+    },
     "Continue with Apple" : {
 
     },
@@ -39,6 +85,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create Account"
+          }
+        }
+      }
+    },
+    "dateOfBirth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date of birth"
           }
         }
       }
@@ -61,6 +118,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You donate to a specific person you know: a family member, friend, or acquaintance who needs a transplant."
+          }
+        }
+      }
+    },
+    "donorBloodType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donor blood type:"
+          }
+        }
+      }
+    },
+    "donorMRN" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donor medical record number (MRN): "
           }
         }
       }
@@ -142,6 +221,12 @@
         }
       }
     },
+    "Fill in all required fields to continue." : {
+
+    },
+    "Fill out secure form" : {
+
+    },
     "firstName" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -175,6 +260,31 @@
         }
       }
     },
+    "fullName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full name: "
+          }
+        }
+      }
+    },
+    "Get started" : {
+
+    },
+    "height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height"
+          }
+        }
+      }
+    },
     "home" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -185,6 +295,12 @@
           }
         }
       }
+    },
+    "Hume-Lee Transplant Center" : {
+
+    },
+    "I understand my evaluation is confidential." : {
+
     },
     "lastName" : {
       "extractionState" : "manual",
@@ -241,6 +357,9 @@
         }
       }
     },
+    "Message" : {
+
+    },
     "moreThanOnePath" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -251,6 +370,12 @@
           }
         }
       }
+    },
+    "Next" : {
+
+    },
+    "Next : Privacy and confidentiality" : {
+
     },
     "nextSurgery" : {
       "extractionState" : "manual",
@@ -269,7 +394,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non-directed donation"
+            "value" : "Full "
           }
         }
       }
@@ -295,6 +420,9 @@
           }
         }
       }
+    },
+    "Once you are medically cleared, here is what to expect, from scheduling your surgery through long-term recovery." : {
+
     },
     "or" : {
       "extractionState" : "manual",
@@ -450,6 +578,56 @@
         }
       }
     },
+    "phoneNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone number: "
+          }
+        }
+      }
+    },
+    "Previous" : {
+
+    },
+    "Privacy, first and always" : {
+
+    },
+    "recipientBloodType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipient blood type: "
+          }
+        }
+      }
+    },
+    "recipientMRN" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipient medical record number (MRN)"
+          }
+        }
+      }
+    },
+    "recipientName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipient name: "
+          }
+        }
+      }
+    },
     "register" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -457,6 +635,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Register"
+          }
+        }
+      }
+    },
+    "relationship" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relationship"
           }
         }
       }
@@ -483,6 +672,34 @@
         }
       }
     },
+    "Skip" : {
+
+    },
+    "skippableLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer if this applies to you, or skip this page. Everything here is optional."
+          }
+        }
+      }
+    },
+    "socialSecurityNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social security number: "
+          }
+        }
+      }
+    },
+    "Submit" : {
+
+    },
     "termsAndPolicy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -501,6 +718,20 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Directed donation"
+          }
+        }
+      }
+    },
+    "VCU Health’s Hume-Lee Transplant Center is a leading transplant center with a rich history dating back to 1957, known for its innovative research, expert medical team, excellent patient care, and 569 organ transplants performed in 2025." : {
+
+    },
+    "weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight"
           }
         }
       }
@@ -548,6 +779,9 @@
           }
         }
       }
+    },
+    "Your entire Evaluation is 100% confidential" : {
+
     }
   },
   "version" : "1.1"

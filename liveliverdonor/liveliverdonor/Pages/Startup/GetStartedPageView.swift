@@ -12,7 +12,7 @@ struct GetStartedPageView: View {
     @Environment(\.managedObjectContext) var viewContext
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 Color(Color.backgroundPrimary)
                     .edgesIgnoringSafeArea(.all)
@@ -23,7 +23,7 @@ struct GetStartedPageView: View {
                         .modifier(PanelStyleFilled())
                     HStack(spacing: AppConfiguration.mediumSpace) {
                         NavigationLink(destination: RegisterPageView(
-                            viewContext: viewContext
+                            
                         )) {
                             Text(NSLocalizedString("register", comment: ""))
                         }
@@ -37,4 +37,8 @@ struct GetStartedPageView: View {
             }
         }.foregroundColor(Color.onBackground)
     }
+}
+
+#Preview {
+    GetStartedPageView()
 }
