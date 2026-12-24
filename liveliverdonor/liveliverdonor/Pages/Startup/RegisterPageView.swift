@@ -126,7 +126,6 @@ struct RegisterPageView: View {
         }
     }
     
-    //    TODO: add explanations when registration fails
     func register() {
             emailIsValid = email.isValidEmail
             passwordIsValid = password.isValidPassword

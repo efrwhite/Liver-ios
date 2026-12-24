@@ -63,11 +63,11 @@ struct MapScreen: View {
                             
                             HStack(spacing: AppConfiguration.smallSpace) {
                                 Button("Call team") {
-                                    // todo Add phone functionality
+                                    // TODO: Add phone functionality
                                 }.buttonStyle(ButtonStyleFilled())
                                 
                                 Button("Message") {
-                                    // todo add messaging
+                                    // TODO: add messaging
                                 }.buttonStyle(ButtonStyleOutlined())
                             }
                             

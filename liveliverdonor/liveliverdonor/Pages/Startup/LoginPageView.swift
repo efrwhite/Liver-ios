@@ -94,7 +94,6 @@ struct LoginPageView: View {
         }
     }
     
-    //    TODO: explanations when login fails
     func login() {
         let hash = hashAccount(email: email, password: password)
         for account in accounts {
