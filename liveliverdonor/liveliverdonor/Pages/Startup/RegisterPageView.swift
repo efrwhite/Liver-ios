@@ -67,8 +67,7 @@ struct RegisterPageView: View {
                                 .onChange(of: email) {
                                     emailIsValid = email.isValidEmail
                                 }
-                                .textFieldStyle(emailIsValid ?  OutlinedTextFieldStyle() :
-                                                    OutlinedTextFieldStyle(outlineColor: Color.error))
+                                .textFieldStyle( OutlinedTextFieldStyle(outlineColor: emailIsValid ? Color.disabled : Color.error ))
                             if (!emailIsValid) {
                                 Text(NSLocalizedString("emailValidationError", comment: "")).foregroundStyle(Color.error)
                             }
@@ -129,10 +128,11 @@ struct RegisterPageView: View {
     
     //    TODO: add explanations when registration fails
     func register() {
-        print("Testing")
+            emailIsValid = email.isValidEmail
+            passwordIsValid = password.isValidPassword
+            passwordIsSame = password == passwordConfirm
         // Check if inputs are valid for account creation
-        if !password.isValidPassword || !email.isValidEmail || password != passwordConfirm {
-            print("Invalid password or email")
+        if !emailIsValid || !passwordIsValid || !passwordIsSame {
             return
         }
         

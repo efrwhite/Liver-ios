@@ -76,7 +76,7 @@ struct MapScreen: View {
                                 Text("Fill out secure form")
                             }.buttonStyle(ButtonStyleFilled(backgroundColor: Color.accent))
                         }
-                    }.padding(AppConfiguration.largeSpace)
+                    }.padding(AppConfiguration.largeSpace).foregroundStyle(Color.onBackground)
                 }
             }
         }

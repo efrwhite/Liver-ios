@@ -43,7 +43,8 @@
         <attribute name="familyHistoryRenalDiseaseYN" optional="YES" attributeType="String"/>
         <attribute name="fullName" optional="YES" attributeType="String"/>
         <attribute name="hashID" optional="YES" attributeType="String"/>
-        <attribute name="height" optional="YES" attributeType="String"/>
+        <attribute name="heightFt" optional="YES" attributeType="String"/>
+        <attribute name="heightIn" optional="YES" attributeType="String"/>
         <attribute name="hepatitis" optional="YES" attributeType="String"/>
         <attribute name="hepatitisYN" optional="YES" attributeType="String"/>
         <attribute name="highBloodPressure" optional="YES" attributeType="String"/>

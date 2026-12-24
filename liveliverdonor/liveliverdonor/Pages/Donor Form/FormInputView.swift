@@ -68,7 +68,7 @@ struct FormInputView: View {
                                             set: { formData.fields[key]!.value = $0})
                                         )
                                         .keyboardType(field.keyboardType)
-                                        .textFieldStyle(OutlinedTextFieldStyle())
+                                        .textFieldStyle( OutlinedTextFieldStyle(outlineColor: field.isRequired && showRequirementsPrompt && field.value.isEmpty ? Color.error : Color.disabled ))
                                     }
                                 }
                             }

@@ -69,7 +69,7 @@ struct WaysToDonatePageView: View {
                                 
                                 NavigationLink(destination: PhasesPageView()) {
                                     Text(NSLocalizedString("evaluationProcess", comment: "")).fixedSize(horizontal: false, vertical: true)
-                                }.buttonStyle(ButtonStyleFilled())
+                                }.buttonStyle(ButtonStyleFilled(backgroundColor: Color.accent))
                             }
                         }
                         Spacer()

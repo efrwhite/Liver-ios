@@ -82,7 +82,7 @@ struct PhasesPageView: View {
                         }
                         NavigationLink(destination: ExpectationsScreen()) {
                             Text(NSLocalizedString("nextSurgery", comment: ""))
-                        }.buttonStyle(ButtonStyleFilled())
+                        }.buttonStyle(ButtonStyleFilled(backgroundColor: Color.accent))
                     }.padding(AppConfiguration.largeSpace)
                 }
             }

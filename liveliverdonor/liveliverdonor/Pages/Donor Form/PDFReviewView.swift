@@ -29,16 +29,11 @@ struct PDFKitView: UIViewRepresentable {
     
     // Annotate PDF with form values
     func fillForm(pdfView: PDFView) {
-        // Add current date
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateStyle = .short
-        makeTextAnnotation(pdfView: pdfView, text: dateFormatter.string(from: Date.now), x: 77, y: 684, height: nil, width: 195, page: 0)
-        // todo show bmi
-        
-        for (_, field) in formData.fields {
-            let value = field.value
-            if field.options != nil {
-                // Circle position associated with selected option (if any)
+        for (key, field) in formData.fields {
+            var value = field.value
+            // circlePositions only exists if options also exists
+            if field.circlePositions != nil {
+                // Get the circle position associated with the selected option (if any)
                 if let i = field.options!.firstIndex(of: value) {
                     let position = field.circlePositions![i]
                     if position.page == 1 {
@@ -46,11 +41,19 @@ struct PDFKitView: UIViewRepresentable {
                     }
                 }
             } else {
+                switch key {
+                case "bmi":
+                    let inches = Double(formData.fields["heightFt"]!.value)! * 12 + Double(formData.fields["heightIn"]!.value)!
+                    let weight = Double(formData.fields["weight"]!.value)!
+                    value = String(format: "%.2f", weight * 703.0 / inches / inches)
+                default:
+                    break
+                }
                 if let position = field.textPosition {
                     makeTextAnnotation(pdfView: pdfView, text: value, x: position.x, y: position.y, height: position.height, width: position.width!, page: position.page)
                 }
                 else {
-                    print("Error: missing width or position for \(field.label)")
+                    print("Error: missing position for \(key) field")
                 }
             }
         }

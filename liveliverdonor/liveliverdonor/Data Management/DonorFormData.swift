@@ -47,7 +47,7 @@ class DonorFormData: ObservableObject {
         0:Category(label: "Donor information form", keys: []),
         1: Category(label: "Donor records", keys: ["fullName", "donorMRN", "donorBloodType"]),
         2: Category(label: "Directed donation", keys: ["recipientName", "recipientMRN", "recipientBloodType", "relationship"], isSkippable: true),
-        3: Category(label: "Donor personal information", keys: ["address", "homePhone", "workPhone", "cellPhone", "socialSecurityNumber", "maritalStatus", "spouseName", "dateOfBirth", "age", "height", "weight", "race", "childrenAges", "jobLifting"]),
+        3: Category(label: "Donor personal information", keys: ["address", "homePhone", "workPhone", "cellPhone", "socialSecurityNumber", "maritalStatus", "spouseName", "dateOfBirth", "age", "heightFt", "heightIn", "weight", "race", "childrenAges", "jobLifting"]),
         4: Category(label: "Allergies", keys: ["ivContrastExposed", "ivContrastAllergic", "betadineExposed", "betadineAllergic", "shellfishExposed", "shellfishAllergic", "claustrophobic"]),
         5: Category(label: "Medical history", keys: ["diabetesYN", "diabetes", "familyHistoryDiabetesYN", "familyHistoryDiabetes", "tobaccoYN", "tobacco", "alcoholYN", "alcohol", "recreationalDrugsYN", "recreationalDrugs", "hepatitisYN", "hepatitis", "familyHistoryLiverDiseaseYN", "familyHistoryLiverDisease", "coronaryArteryDiseaseYN", "coronaryArteryDisease", "hivYN", "hiv", "pulmonaryEmbolusYN", "pulmonaryEmbolus", "pulmonaryDiseaseYN", "pulmonaryDisease", "renalDiseaseYN", "renalDisease", "familyHistoryRenalDiseaseYN", "familyHistoryRenalDisease", "highBloodPressureYN", "highBloodPressure", "lupusYN", "lupus", "familyHistoryLupusYN", "familyHistoryLupus", "tuberculosisYN", "tuberculosis", "deepVeinThrombosisYN", "deepVeinThrombosis", "seizuresYN", "seizures", "cancerYN", "cancer", "familyHistoryCancerYN", "familyHistoryCancer", "psychiatricHistoryYN", "psychiatricHistory", "occupationalInjuriesYN", "occupationalInjuries"]),
         6: Category(label: "HIV risk", keys: [ "transfusions", "sexualRiskFactors", "tattoosOrPiercings", "ivDrugUse"]),
@@ -77,9 +77,9 @@ class DonorFormData: ObservableObject {
         "spouseName": Field(label: "Spouse name", value: "", textPosition: Position(x: 197, y: 380, width: 290, page: 0)),
         "dateOfBirth": Field(label: "Date of birth", value: "", isRequired: true, placeholder: "MM/DD/YYYY", textPosition: Position(x: 80, y: 356, width: 80, page: 0)),
         "age": Field(label: "Age", value: "", keyboardType: .numberPad, textPosition: Position(x: 182, y: 356, width: 55, page: 0)),
-        // TODO make ft and in separate, show in label, make number-only
-        "height": Field(label: "Height", value: "", isRequired: true, textPosition: Position(x: 248, y: 356, width: 60, page: 0)),
-        "weight": Field(label: "Weight", value: "", isRequired: true, textPosition: Position(x: 319, y: 356, width: 60, page: 0)),
+        "heightFt": Field(label: "Height (feet, inches)", value: "", isRequired: true, placeholder: "Feet", keyboardType: .numberPad, textPosition: Position(x: 248, y: 356, width: 15, page: 0)),
+        "heightIn": Field(label: "", value: "", isRequired: true, placeholder: "Inches", keyboardType: .numberPad, textPosition: Position(x: 278, y: 356, width: 15, page: 0)),
+        "weight": Field(label: "Weight (pounds)", value: "", isRequired: true, keyboardType: .numberPad, textPosition: Position(x: 319, y: 356, width: 45, page: 0)),
         "race": Field(label: "Race", value: "", textPosition: Position(x: 475, y: 356, width: 50, page: 0)),
         "childrenAges": Field(label: "Ages of children (if any)", value: "", textPosition: Position(x: 127, y: 333, width: 400, page: 0)),
         "jobLifting": Field(label: "Does your job involve lifting? ", value: "", textPosition: Position(x: 132, y: 315, width: 395, page: 0)),
@@ -171,6 +171,13 @@ class DonorFormData: ObservableObject {
         
         "otherHospitalAdmissions": Field(label: "Other hospital admissions", value: "", textPosition: Position(x: 53, y: 668, height: 50, width: 510, page: 2)),
         "otherMedicalIssues": Field(label: "Other medical issues", value: "", textPosition: Position(x: 53, y: 587, height: 40, width: 510, page: 2)),
-        "reasonsForDonation": Field(label: "Reasons for wanting to donate", value: "", textPosition: Position(x: 53, y: 512, height: 40, width: 510, page: 2))
+        "reasonsForDonation": Field(label: "Reasons for wanting to donate", value: "", textPosition: Position(x: 53, y: 512, height: 40, width: 510, page: 2)),
+        
+        // Used to fill PDF without being edited by user
+        "date": Field(label: DateFormatter().string(from: Date.now), value: "", textPosition: Position(x: 77, y: 684, width: 195, page: 0)),
+        "bmi": Field(label: "", value: "", textPosition: Position(x: 400, y: 356, width: 510, page: 0)),
+        "heightUnitsFt": Field(label: "", value: "′", textPosition: Position(x: 263, y: 356, width: 10, page: 0)),
+        "heightUnitsIn": Field(label: "", value: "″", textPosition: Position(x: 293, y: 356, width: 10, page: 0)),
+        "weightUnits": Field(label: "", value: "lbs.", textPosition: Position(x: 354, y: 356, width: 30, page: 0))
     ]
 }

@@ -14,6 +14,7 @@ struct LoginPageView: View {
     @State private var emailIsValid: Bool = true
     @State private var password: String = ""
     @State private var hidePassword: Bool = true
+    @State private var failedAttempt: Bool = false
     @FetchRequest(entity: Account.entity(), sortDescriptors: []) private var accounts: FetchedResults<Account>
     
     var body: some View {
@@ -57,6 +58,11 @@ struct LoginPageView: View {
                                 Text(NSLocalizedString("forgotPassword", comment: ""))
                             }
                         }
+                        
+                        if failedAttempt {
+                            Text("Incorrect email or password").modifier(PanelStyleOutlined(outlineColor: Color.error))
+                        }
+                        
                         Button(action: login, label: {
                             Text(NSLocalizedString("login", comment: ""))
                         })
@@ -97,6 +103,7 @@ struct LoginPageView: View {
                 return
             }
         }
+        failedAttempt = true
     }
 }
 
