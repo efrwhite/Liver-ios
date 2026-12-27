@@ -15,7 +15,7 @@ struct PanelStyleOutlined: ViewModifier {
         content
             .frame(maxWidth: .infinity)
             .padding(padding)
-            .background(Color.backgroundPrimary)
+            .background(Color.backgroundTertiary)
             .cornerRadius(radius)
             .overlay(
                 RoundedRectangle(cornerRadius: radius)

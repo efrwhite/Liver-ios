@@ -5,11 +5,14 @@
 //  Created by Kel on 9/20/26.
 //
 
+import CoreData
 import SwiftUI
 
 struct GetStartedPageView: View {
+    @Environment(\.managedObjectContext) var viewContext
+    
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 Color(Color.backgroundPrimary)
                     .edgesIgnoringSafeArea(.all)
@@ -19,7 +22,9 @@ struct GetStartedPageView: View {
                     Text(NSLocalizedString("learnMore", comment: "")).font(.headline)
                         .modifier(PanelStyleFilled())
                     HStack(spacing: AppConfiguration.mediumSpace) {
-                        NavigationLink(destination: RegisterPageView()) {
+                        NavigationLink(destination: RegisterPageView(
+                            
+                        )) {
                             Text(NSLocalizedString("register", comment: ""))
                         }
                         .buttonStyle(ButtonStyleOutlined())
@@ -36,5 +41,4 @@ struct GetStartedPageView: View {
 
 #Preview {
     GetStartedPageView()
-        .environment(\.colorScheme, .light)
 }

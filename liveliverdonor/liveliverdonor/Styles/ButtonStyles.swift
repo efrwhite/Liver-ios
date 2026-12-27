@@ -8,25 +8,29 @@
 import SwiftUI
 
 struct ButtonStyleOutlined: ButtonStyle {
+    var outlineColor = Color.backgroundSecondary;
+    
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .frame(maxWidth: .infinity)
             .padding(10)
             .cornerRadius(.infinity)
-            .foregroundStyle(Color.backgroundSecondary)
+            .foregroundStyle(outlineColor)
             .overlay(
                 RoundedRectangle(cornerRadius: .infinity)
                     .stroke(
-                        Color.backgroundSecondary, lineWidth: 2))
+                        outlineColor, lineWidth: 2))
     }
 }
 
 struct ButtonStyleFilled: ButtonStyle {
+    var backgroundColor = Color.backgroundSecondary;
+    
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .frame(maxWidth: .infinity)
             .padding(10)
-            .background(Color.backgroundSecondary)
+            .background(backgroundColor)
             .foregroundColor(Color.backgroundPrimary)
             .cornerRadius(.infinity)
     }
