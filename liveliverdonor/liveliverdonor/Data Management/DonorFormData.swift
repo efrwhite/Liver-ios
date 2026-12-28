@@ -174,7 +174,7 @@ class DonorFormData: ObservableObject {
         "reasonsForDonation": Field(label: "Reasons for wanting to donate", value: "", textPosition: Position(x: 53, y: 512, height: 40, width: 510, page: 2)),
         
         // Used to fill PDF without being edited by user
-        "date": Field(label: DateFormatter().string(from: Date.now), value: "", textPosition: Position(x: 77, y: 684, width: 195, page: 0)),
+        "date": Field(label: "", value: "", textPosition: Position(x: 77, y: 684, width: 195, page: 0)),
         "bmi": Field(label: "", value: "", textPosition: Position(x: 400, y: 356, width: 510, page: 0)),
         "heightUnitsFt": Field(label: "", value: "′", textPosition: Position(x: 263, y: 356, width: 10, page: 0)),
         "heightUnitsIn": Field(label: "", value: "″", textPosition: Position(x: 293, y: 356, width: 10, page: 0)),
