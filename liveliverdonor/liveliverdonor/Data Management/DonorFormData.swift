@@ -54,7 +54,8 @@ class DonorFormData: ObservableObject {
         7: Category(label: "Medications", keys: ["prescriptionsAndSupplements", "aspirin", "birthControlPills", "hormoneReplacementTherapy", "nsaids", "bodybuildingSupplements", "ephedra", "kavaKava", "steroids"]),
         8: Category(label: "Surgical history", keys: ["upperAbdominalSurgeryYN", "upperAbdominalSurgery", "lowerAbdominalSurgeryYN", "lowerAbdominalSurgery", "otherSurgeriesYN", "otherSurgeries"]),
         9: Category(label: "Female screening", keys: ["menopausalStatus", "pregnancyHighBloodPressure", "pregnancyHighBloodSugar", "pregnancyProteinInUrine", "abnormalPaps", "abnormalMammograms", "birthControlMethod"], isSkippable: true),
-        10: Category(label: "Additional history", keys: ["otherHospitalAdmissions", "otherMedicalIssues", "reasonsForDonation"], isFinalPage: true)
+        10: Category(label: "Additional history", keys: ["otherHospitalAdmissions", "otherMedicalIssues", "reasonsForDonation"]),
+        11: Category(label: "All done!", keys: [], isFinalPage: true)
     ]
     
     
