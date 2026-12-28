@@ -103,7 +103,11 @@ struct FormInputView: View {
                                     }
                                 })
                                 if getCategory().isSkippable {
-                                    Button(action: {category = category + 1}, label:{ Text("Skip")}).buttonStyle(ButtonStyleOutlined())
+                                    Button(action: {
+                                        category = category + 1
+                                        reader.scrollTo(0, anchor: .top)
+                                        retrieveDonorInfo()
+                                    }, label:{ Text("Skip")}).buttonStyle(ButtonStyleOutlined())
                                     
                                 }
                             }).padding([.top], AppConfiguration.mediumSpace)
