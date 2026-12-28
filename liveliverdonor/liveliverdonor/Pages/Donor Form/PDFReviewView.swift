@@ -42,6 +42,10 @@ struct PDFKitView: UIViewRepresentable {
                 }
             } else {
                 switch key {
+                case "date":
+                    let df = DateFormatter()
+                    df.dateStyle = .short
+                    value = df.string(from: Date.now)
                 case "bmi":
                     let inches = Double(formData.fields["heightFt"]!.value)! * 12 + Double(formData.fields["heightIn"]!.value)!
                     let weight = Double(formData.fields["weight"]!.value)!

@@ -35,8 +35,9 @@ struct LoginPageView: View {
                         VStack(alignment: .leading, spacing: AppConfiguration.smallSpace) {
                             Text(NSLocalizedString("email", comment: ""))
                             TextField(
-                                NSLocalizedString("enterEmailHint", comment: ""),
-                                text: $email
+                                text: $email, label: {
+                                    Text(NSLocalizedString("enterEmailHint", comment: "")).foregroundColor(Color.disabled)
+                                }
                             ).textInputAutocapitalization(.never).disableAutocorrection(true)
                                 .onChange(of: email) {
                                     emailIsValid = email.isValidEmail
@@ -50,8 +51,9 @@ struct LoginPageView: View {
                         VStack(alignment: .leading, spacing: AppConfiguration.smallSpace) {
                             Text(NSLocalizedString("password", comment: ""))
                             SecureField(
-                                NSLocalizedString("enterPasswordHint", comment: ""),
-                                text: $password
+                                text: $password, label: {
+                                    Text(NSLocalizedString("enterPasswordHint", comment: "")).foregroundColor(Color.disabled)
+                                }
                             ).textInputAutocapitalization(.never).disableAutocorrection(true).textFieldStyle(OutlinedTextFieldStyle())
                             HStack {
                                 Spacer()

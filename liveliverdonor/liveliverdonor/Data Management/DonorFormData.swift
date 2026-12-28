@@ -54,7 +54,8 @@ class DonorFormData: ObservableObject {
         7: Category(label: "Medications", keys: ["prescriptionsAndSupplements", "aspirin", "birthControlPills", "hormoneReplacementTherapy", "nsaids", "bodybuildingSupplements", "ephedra", "kavaKava", "steroids"]),
         8: Category(label: "Surgical history", keys: ["upperAbdominalSurgeryYN", "upperAbdominalSurgery", "lowerAbdominalSurgeryYN", "lowerAbdominalSurgery", "otherSurgeriesYN", "otherSurgeries"]),
         9: Category(label: "Female screening", keys: ["menopausalStatus", "pregnancyHighBloodPressure", "pregnancyHighBloodSugar", "pregnancyProteinInUrine", "abnormalPaps", "abnormalMammograms", "birthControlMethod"], isSkippable: true),
-        10: Category(label: "Additional history", keys: ["otherHospitalAdmissions", "otherMedicalIssues", "reasonsForDonation"], isFinalPage: true)
+        10: Category(label: "Additional history", keys: ["otherHospitalAdmissions", "otherMedicalIssues", "reasonsForDonation"]),
+        11: Category(label: "All done!", keys: [], isFinalPage: true)
     ]
     
     
@@ -174,7 +175,7 @@ class DonorFormData: ObservableObject {
         "reasonsForDonation": Field(label: "Reasons for wanting to donate", value: "", textPosition: Position(x: 53, y: 512, height: 40, width: 510, page: 2)),
         
         // Used to fill PDF without being edited by user
-        "date": Field(label: DateFormatter().string(from: Date.now), value: "", textPosition: Position(x: 77, y: 684, width: 195, page: 0)),
+        "date": Field(label: "", value: "", textPosition: Position(x: 77, y: 684, width: 195, page: 0)),
         "bmi": Field(label: "", value: "", textPosition: Position(x: 400, y: 356, width: 510, page: 0)),
         "heightUnitsFt": Field(label: "", value: "′", textPosition: Position(x: 263, y: 356, width: 10, page: 0)),
         "heightUnitsIn": Field(label: "", value: "″", textPosition: Position(x: 293, y: 356, width: 10, page: 0)),

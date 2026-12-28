@@ -40,8 +40,9 @@ struct RegisterPageView: View {
                             ) {
                                 Text(NSLocalizedString("firstName", comment: ""))
                                 TextField(
-                                    NSLocalizedString("firstNamePlaceholder", comment: ""),
-                                    text: $firstName
+                                    text: $firstName, label: {
+                                        Text(NSLocalizedString("firstNamePlaceholder", comment: "")).foregroundColor(Color.disabled)
+                                    }
                                 ) .textFieldStyle(OutlinedTextFieldStyle())
                             }
                             VStack(
@@ -50,8 +51,9 @@ struct RegisterPageView: View {
                             ) {
                                 Text(NSLocalizedString("lastName", comment: ""))
                                 TextField(
-                                    NSLocalizedString("lastNamePlaceholder", comment: ""),
-                                    text: $lastName
+                                    text: $lastName, label: {
+                                        Text(NSLocalizedString("lastNamePlaceholder", comment: "")).foregroundColor(Color.disabled)
+                                    }
                                 ) .textFieldStyle(OutlinedTextFieldStyle())
                             }
                         }
@@ -61,8 +63,9 @@ struct RegisterPageView: View {
                         ) {
                             Text(NSLocalizedString("email", comment: ""))
                             TextField(
-                                NSLocalizedString("enterEmailHint", comment: ""),
-                                text: $email
+                                text: $email, label: {
+                                    Text(NSLocalizedString("enterEmailHint", comment: "")).foregroundColor(Color.disabled)
+                                }
                             ).textInputAutocapitalization(.never).disableAutocorrection(true)
                                 .onChange(of: email) {
                                     emailIsValid = email.isValidEmail
@@ -78,8 +81,9 @@ struct RegisterPageView: View {
                         ) {
                             Text(NSLocalizedString("password", comment: ""))
                             SecureField(
-                                NSLocalizedString("enterPasswordHint", comment: ""),
-                                text: $password
+                                text: $password, label: {
+                                    Text(NSLocalizedString("enterPasswordHint", comment: "")).foregroundColor(Color.disabled)
+                                }
                             ).textInputAutocapitalization(.never).disableAutocorrection(true)
                                 .onChange(of: password) {
                                     passwordIsValid = password.isValidPassword
@@ -99,8 +103,9 @@ struct RegisterPageView: View {
                         ) {
                             Text(NSLocalizedString("confirmPassword", comment: ""))
                             SecureField(
-                                NSLocalizedString("enterPasswordHint", comment: ""),
-                                text: $passwordConfirm
+                                text: $passwordConfirm, label: {
+                                    Text(NSLocalizedString("enterPasswordHint", comment: "")).foregroundColor(Color.disabled)
+                                }
                             )
                             .textInputAutocapitalization(.never)
                             .disableAutocorrection(true)
@@ -127,9 +132,9 @@ struct RegisterPageView: View {
     }
     
     func register() {
-            emailIsValid = email.isValidEmail
-            passwordIsValid = password.isValidPassword
-            passwordIsSame = password == passwordConfirm
+        emailIsValid = email.isValidEmail
+        passwordIsValid = password.isValidPassword
+        passwordIsSame = password == passwordConfirm
         // Check if inputs are valid for account creation
         if !emailIsValid || !passwordIsValid || !passwordIsSame {
             return

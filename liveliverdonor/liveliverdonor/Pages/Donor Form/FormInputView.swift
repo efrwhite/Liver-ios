@@ -63,9 +63,11 @@ struct FormInputView: View {
                                             get: { field.value },
                                             set: { formData.fields[key]!.value = $0}))
                                     } else {
-                                        TextField(field.placeholder, text: Binding<String>(
+                                        TextField(text: Binding<String>(
                                             get: { formData.fields[key]!.value },
-                                            set: { formData.fields[key]!.value = $0})
+                                            set: { formData.fields[key]!.value = $0}), label: { Text(field.placeholder)
+                                                    .foregroundColor(Color.disabled)
+                                            }
                                         )
                                         .keyboardType(field.keyboardType)
                                         .textFieldStyle( OutlinedTextFieldStyle(outlineColor: field.isRequired && showRequirementsPrompt && field.value.isEmpty ? Color.error : Color.disabled ))
@@ -103,7 +105,11 @@ struct FormInputView: View {
                                     }
                                 })
                                 if getCategory().isSkippable {
-                                    Button(action: {category = category + 1}, label:{ Text("Skip")}).buttonStyle(ButtonStyleOutlined())
+                                    Button(action: {
+                                        category = category + 1
+                                        reader.scrollTo(0, anchor: .top)
+                                        retrieveDonorInfo()
+                                    }, label:{ Text("Skip")}).buttonStyle(ButtonStyleOutlined())
                                     
                                 }
                             }).padding([.top], AppConfiguration.mediumSpace)
