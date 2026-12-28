@@ -63,9 +63,11 @@ struct FormInputView: View {
                                             get: { field.value },
                                             set: { formData.fields[key]!.value = $0}))
                                     } else {
-                                        TextField(field.placeholder, text: Binding<String>(
+                                        TextField(text: Binding<String>(
                                             get: { formData.fields[key]!.value },
-                                            set: { formData.fields[key]!.value = $0})
+                                            set: { formData.fields[key]!.value = $0}), label: { Text(field.placeholder)
+                                                    .foregroundColor(Color.disabled)
+                                            }
                                         )
                                         .keyboardType(field.keyboardType)
                                         .textFieldStyle( OutlinedTextFieldStyle(outlineColor: field.isRequired && showRequirementsPrompt && field.value.isEmpty ? Color.error : Color.disabled ))
